@@ -5,8 +5,8 @@ namespace MCPServer.Tools;
 [McpServerToolType]
 public class FileTool
 {
-    [McpServerTool(Title = "Creates file in filesystem")]
-    public void CreateFile(string filePath)
+    [McpServerTool]
+    public void FileCreate(string filePath)
     {
         var fileInfo = new FileInfo(filePath);
 
@@ -18,38 +18,38 @@ public class FileTool
         fileInfo.Create().Dispose();
     }
 
-    [McpServerTool(Title = "Deletes file in filesystem")]
-    public void DeleteFile(string filePath)
+    [McpServerTool]
+    public void FileDelete(string filePath)
     {
         File.Delete(filePath);
     }
 
-    [McpServerTool(Title = "Move file into new path with renaming feature in filesystem")]
-    public void MoveFile(string filePath, string newPath)
+    [McpServerTool]
+    public void FileMove(string filePath, string newPath, bool overwrite)
     {
-        File.Move(filePath, newPath, true);
+        File.Move(filePath, newPath, overwrite);
     }
 
-    [McpServerTool(Title = "Copy file into new path in filesystem")]
-    public void CopyFile(string filePath, string newPath)
+    [McpServerTool]
+    public void FileCopy(string filePath, string newPath)
     {
         File.Copy(filePath, newPath, true);
     }
 
-    [McpServerTool(Title = "Check for existing in filesystem")]
+    [McpServerTool]
     public bool FileExists(string filePath)
     {
         return File.Exists(filePath);
     }
 
-    [McpServerTool(Title = "Read all lines from file in filesystem")]
-    public string[] ReadAllLines(string filePath)
+    [McpServerTool]
+    public string[] FileRead(string filePath)
     {
         return File.ReadAllLines(filePath);
     }
 
-    [McpServerTool(Title = "Write lines into file in filesystem")]
-    public void WriteAllLines(string filePath, string[] contents)
+    [McpServerTool]
+    public void FileWrite(string filePath, string[] contents)
     {
         File.WriteAllLines(filePath, contents);
     }
