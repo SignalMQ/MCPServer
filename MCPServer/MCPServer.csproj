@@ -14,7 +14,28 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="KokoroSharp" Version="0.6.7" />
+    <None Remove="Assets\onnx\duration_predictor.onnx" />
+    <None Remove="Assets\onnx\text_encoder.onnx" />
+    <None Remove="Assets\onnx\vector_estimator.onnx" />
+    <None Remove="Assets\onnx\vocoder.onnx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\onnx\duration_predictor.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\onnx\text_encoder.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\onnx\vector_estimator.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Assets\onnx\vocoder.onnx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="ModelContextProtocol" Version="1.3.0" />
     <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.3.0" />
     <PackageReference Include="ModelContextProtocol.Core" Version="1.3.0" />
@@ -22,12 +43,40 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MCPServer.Scheduler\MCPServer.Tasks.csproj" />
+    <ProjectReference Include="..\MCPServer.TTS\MCPServer.TTS.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="kokoro.onnx">
+    <Content Update="Assets\voice_styles\F1.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    </Content>
+    <Content Update="Assets\voice_styles\F2.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\F3.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\F4.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\F5.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\M1.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\M2.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\M3.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\M4.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Assets\voice_styles\M5.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

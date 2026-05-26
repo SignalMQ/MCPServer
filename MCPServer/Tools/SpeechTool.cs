@@ -1,32 +1,14 @@
-﻿using KokoroSharp;
-using KokoroSharp.Core;
+﻿using MCPServer.TTS.Services;
 using ModelContextProtocol.Server;
 
 namespace MCPServer.Tools;
 
 [McpServerToolType]
-public class SpeechTool(KokoroTTS tts)
+public class SpeechTool(TtsService tts)
 {
-    KokoroVoice heartVoice = KokoroVoiceManager.GetVoice("af_bella");
-    public bool IsBusy { get; set; }
-
-    [McpServerTool(Title = "Supports only English")]
-    public void Speak(string text)
+    [McpServerTool]
+    public async Task<bool> Speak(string text)
     {
-        IsBusy = true;
-        
-        var synth = tts.SpeakFast(text, heartVoice);
-
-        synth.OnSpeechCompleted += JobCompleted;
-
-        while (IsBusy)
-        {
-            Task.Delay(TimeSpan.FromSeconds(1));
-        }
-    }
-
-    public void JobCompleted(SpeechCompletionPacket packet)
-    {
-        IsBusy = false;
+        return await tts.SpeechAsync(text, "ru");
     }
 }

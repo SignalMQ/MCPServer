@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="MCPServer.Scheduler/MCPServer.Tasks.csproj" Id="9349167b-c24e-4ffd-9b6e-d94c122e8686" />
+  <Project Path="MCPServer.TTS/MCPServer.TTS.csproj" Id="7a7299de-f016-4976-a0a8-c85a6d9da4c9" />
   <Project Path="MCPServer/MCPServer.csproj" />
 </Solution>

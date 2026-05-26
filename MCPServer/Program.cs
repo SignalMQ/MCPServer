@@ -1,6 +1,6 @@
-using KokoroSharp;
 using MCPServer.Tasks;
 using MCPServer.Tools;
+using MCPServer.TTS;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,10 +9,9 @@ builder.Services
     .WithHttpTransport()
     .WithToolsFromAssembly();
 
-builder.Services.AddSingleton(KokoroTTS.LoadModel());
 builder.Services.AddSingleton<SpeechTool>();
 builder.Services.AddTasks();
-builder.Services.AddSingleton<SchedulerTool>();
+builder.Services.AddTts();
 
 var app = builder.Build();
 app.MapMcp();
